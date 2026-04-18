@@ -1,0 +1,56 @@
+================================================================================
+PRIVATE AGENTIC SDLC FRAMEWORK (PASF)
+Autonomous AI Software Engineering Hub
+================================================================================
+
+This infrastructure establishes a secure, orchestrated environment for an 
+Agentic Workforce to automate the Software Development Life Cycle (SDLC) 
+while ensuring 100% data sovereignty.
+
+--- MISSION ---
+To provide a controlled, on-premise pipeline where AI Agents (Manager, Architect, 
+and Auditor) collaborate to design, develop, and validate software artifacts 
+for high-security enterprise environments.
+
+--- SYSTEM ARCHITECTURE ---
+~/soft-agency/
+├── orchestrator/      # Agentic Workforce (Role definitions & Crew logic)
+├── policy_engine/     # Quality Gates (PC1-based Security & Audit logic)
+├── knowledge_base/    # Agency Intelligence (Sovereign Vector Store)
+├── gateways/          # Secure Handover (GitHub Connector & Secret MGMT)
+├── customers/         # Client-Specific Artifact Repositories
+└── venv/              # Isolated Runtime Sandbox
+
+--- HARDWARE PRE-FLIGHT (PC1 - THE AI NODE) ---
+The framework requires a reachable AI server (PC1) to serve as the "Brain."
+Before executing the setup, ensure the following on PC1 (192.168.10.102<replqce by your ip>):
+
+1. OLLAMA SERVICE: Must be running as a background service (via NSSM or Task 
+   Scheduler) to ensure availability without user login.
+2. NETWORK BINDING: Environment variable OLLAMA_HOST must be set to 0.0.0.0.
+3. FIREWALL: TCP Port 11434 must be open for inbound traffic from the agency.
+4. MODELS: The following models must be pre-cached on PC1:
+   - llama3.2:3b         (General Intelligence)
+   - nomic-embed-text    (Intelligence/Memory Vectorization)
+
+--- DEPLOYMENT STEPS ---
+1. Verify Brain Connectivity: Run 'curl http://192.168.10.102:11434/api/tags'
+2. Permissions:               chmod +x setup_agency.sh
+3. Execute Master Setup:      ./setup_agency.sh
+   (The installer will perform a multi-phase Health_Check on the memory layer).
+
+--- USAGE & ENVIRONMENT ---
+To interact with the framework or run agents, you must activate the 
+isolated environment. Run the following command from your terminal:
+
+    source ~/soft-agency/venv/bin/activate
+
+--- WORKFLOW GOVERNANCE ---
+1. Ingestion:    The Manager Agent translates intent into Work Items.
+2. Architecture: The Architect Agent maps Items to Technical Specs.
+3. Audit:        The Policy Engine validates Specs against Security Standards.
+4. Delivery:     Artifacts are stored in Customers/ and synced via Gateways.
+
+================================================================================
+STATUS: Production-Ready | CORE: Self-Validating | WORKFORCE: Agentic
+================================================================================

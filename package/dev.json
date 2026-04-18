@@ -1,0 +1,155 @@
+{
+  "version": "0.1.0",
+  "profile": "dev",
+  "description": "Development package with source, packaging utilities, and setup docs.",
+  "install_order": [
+    "root",
+    "orchestrator",
+    "policy_engine",
+    "knowledge_base",
+    "customers",
+    "pasfweb",
+    "packaging_tools",
+    "setup_docs"
+  ],
+  "python": {
+    "version": "3.11",
+    "venv_dir": "venv"
+  },
+  "dependencies": {
+    "python": [
+      "fastapi==0.116.1",
+      "uvicorn==0.35.0",
+      "streamlit==1.48.1",
+      "requests==2.32.5",
+      "chromadb==1.0.20"
+    ]
+  },
+  "components": {
+    "root": {
+      "source_dir": ".",
+      "target_dir": ".",
+      "include": [
+        "readme.first",
+        "start_services.py",
+        "stop_services.py"
+      ],
+      "exclude": [],
+      "validate_paths": [
+        "readme.first",
+        "start_services.py",
+        "stop_services.py"
+      ]
+    },
+    "orchestrator": {
+      "source_dir": "orchestrator",
+      "target_dir": "orchestrator",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc"
+      ],
+      "validate_paths": [
+        "orchestrator/agents.py"
+      ]
+    },
+    "policy_engine": {
+      "source_dir": "policy_engine",
+      "target_dir": "policy_engine",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc"
+      ],
+      "validate_paths": [
+        "policy_engine/auditor.py"
+      ]
+    },
+    "knowledge_base": {
+      "source_dir": "knowledge_base",
+      "target_dir": "knowledge_base",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc",
+        "repository/vector_store/**"
+      ],
+      "validate_paths": [
+        "knowledge_base/memory_service.py"
+      ]
+    },
+    "customers": {
+      "source_dir": "customers",
+      "target_dir": "customers",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc"
+      ],
+      "validate_paths": [
+        "customers/__init__.py"
+      ]
+    },
+    "pasfweb": {
+      "source_dir": "pasfweb",
+      "target_dir": "pasfweb",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [
+        "**/__pycache__/**",
+        "**/*.pyc",
+        ".run/**",
+        ".streamlit/**"
+      ],
+      "validate_paths": [
+        "pasfweb/backend/main.py",
+        "pasfweb/frontend/app.py",
+        "pasfweb/scripts/start_services.py",
+        "pasfweb/scripts/stop_services.py"
+      ]
+    },
+    "packaging_tools": {
+      "source_dir": "packaging",
+      "target_dir": "packaging",
+      "include": [
+        "build_artifact.py",
+        "manifests/*.json",
+        "manifests/**/*.json",
+        "README.md"
+      ],
+      "exclude": [
+        "artifacts/**"
+      ],
+      "optional": true,
+      "enabled_by_default": true,
+      "validate_paths": [
+        "packaging/build_artifact.py",
+        "packaging/manifests/dev.json",
+        "packaging/manifests/prod.json"
+      ]
+    },
+    "setup_docs": {
+      "source_dir": "vscode-instruction",
+      "target_dir": "vscode-instruction",
+      "include": [
+        "**/*"
+      ],
+      "exclude": [],
+      "optional": true,
+      "enabled_by_default": true,
+      "validate_paths": [
+        "vscode-instruction/project-understanding.md",
+        "vscode-instruction/setup-agent-handoff.md"
+      ]
+    }
+  }
+}
